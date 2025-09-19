@@ -1,0 +1,227 @@
+#include <iostream>
+#include <iomanip>
+#include <algorithm>
+using namespace std;
+
+int main(){
+
+    //1. encontrar la mediana de un arreglo
+    
+    int numeros[5]={30,20,50,40,60};
+    int puestos = 0;
+    int par=0;
+    int impar=0;
+    
+    for(int i=0; i<5; i++){
+        
+        puestos+=1;}
+    if(puestos%2 == 0){
+        par = (((puestos-1)/2) + (puestos/2))/2;
+        cout<<"la mediana del array es: "<<numeros[par]<<"\n";}
+    if(puestos%2!=0)
+        impar =(puestos-1)/2;{
+        cout<<"la mediana del array es: "<<numeros[impar]<<"\n";}
+
+
+    //programa que calcule la transpuesta de una matriz
+    
+     
+    int matriz[3][3]={
+        {1,2,3},
+        {4,5,6},
+        {7,8,9}
+    };
+    int transpuesta[3][3];
+    
+    cout<<"la matriz es: \n";
+    
+    
+   
+    for (int i=0; i<3;i++){
+        cout<<"\n";
+        for(int j=0; j<3; j++){
+            cout<<setw(3)<<matriz[i][j]<<"";
+        }
+    }
+    
+    cout<<"\n";
+    
+     for(int i=0; i<3; i++){
+        for(int j =0; j<3; j++){
+            transpuesta[j][i]= matriz[i][j];
+        }
+    }
+    
+    cout<<"la transpuesta es: \n";
+    
+    for (int i=0; i<3;i++){
+        cout<<"\n";
+        for(int j=0; j<3; j++){
+            cout<<setw(3)<<transpuesta[i][j]<<"";
+        }
+    }
+    cout<<"\n";
+
+    const int MAX_PRODUCTOS = 100;
+    string nombreProductos[MAX_PRODUCTOS];
+    int cantidadProductos[MAX_PRODUCTOS];
+    int totalProductos = 0;
+
+    int opcion;
+
+    do {
+        cout << "\n SISTEMA DE INVENTARIO \n";
+        cout << "1. Ver productos\n";
+        cout << "2. Agregar producto\n";
+        cout << "3. Actualizar cantidad\n";
+        cout << "4. Buscar producto\n";
+        cout << "5. Salir\n";
+        cout << "Seleccione una opcion: ";
+        cin >> opcion;
+
+        cin.ignore(); 
+
+        switch (opcion) {
+            case 1:
+                if (totalProductos == 0) {
+                    cout << "Inventario vacío.\n";
+                } else {
+                    cout << "\nLista de productos:\n";
+                    for (int i = 0; i < totalProductos; i++) {
+                        cout << i + 1 << ". " << nombreProductos[i] << " - Cantidad: " << cantidadProductos[i] << endl;
+                    }
+                }
+                break;
+
+            case 2:
+                if (totalProductos < MAX_PRODUCTOS) {
+                    cout << "Ingrese el nombre del producto: ";
+                    getline(cin, nombreProductos[totalProductos]);
+                    cout << "Ingrese la cantidad: ";
+                    cin >> cantidadProductos[totalProductos];
+                    totalProductos++;
+                    cout << "Producto agregado exitosamente.\n";
+                } else {
+                    cout << "Inventario lleno. No se pueden agregar más productos.\n";
+                }
+                break;
+
+            case 3: {
+                string nombre;
+                cout << "Ingrese el nombre del producto a actualizar: ";
+                getline(cin, nombre);
+                bool encontrado = false;
+                for (int i = 0; i < totalProductos; i++) {
+                    if (nombreProductos[i] == nombre) {
+                        cout << "Cantidad actual: " << cantidadProductos[i] << endl;
+                        cout << "Ingrese nueva cantidad: ";
+                        cin >> cantidadProductos[i];
+                        encontrado = true;
+                        cout << "Cantidad actualizada.\n";
+                        break;
+                    }
+                }
+                if (!encontrado) {
+                    cout << "Producto no encontrado.\n";
+                }
+                break;
+            }
+
+            case 4: {
+                string nombre;
+                cout << "Ingrese el nombre del producto a buscar: ";
+                getline(cin, nombre);
+                bool encontrado = false;
+                for (int i = 0; i < totalProductos; i++) {
+                    if (nombreProductos[i] == nombre) {
+                        cout << "Producto encontrado: " << nombreProductos[i] << " - Cantidad: " << cantidadProductos[i] << endl;
+                        encontrado = true;
+                        break;
+                    }
+                }
+                if (!encontrado) {
+                    cout << "Producto no encontrado.\n";
+                }
+                break;
+            }
+
+            case 5:
+                cout << "hasta luego.\n";
+                break;
+
+            default:
+                cout << "Opcion invalida. Intente nuevamente.\n";
+        }
+
+    } while (opcion != 5);
+
+    
+//algoritmo de ordenamiento
+
+ int arreglo[5] = {64, 25, 12, 22, 11};
+    int n = 5;
+
+    cout << "Arreglo original:\n";
+    for (int i = 0; i < n; i++) {
+        cout << arreglo[i] << " ";
+    }
+    cout <<"\n";
+
+    
+    for (int i = 0; i < n - 1; i++) {
+        int indiceMin = i;
+
+        
+        for (int j = i + 1; j < n; j++) {
+            if (arreglo[j] < arreglo[indiceMin]) {
+                indiceMin = j;
+            }
+        }
+
+        
+        if (indiceMin != i) {
+            int temp = arreglo[i];
+            arreglo[i] = arreglo[indiceMin];
+            arreglo[indiceMin] = temp;
+        }
+    }
+
+    cout << "\nArreglo ordenado en ascendente:\n";
+    for (int i = 0; i < n; i++) {
+        cout << arreglo[i] << " ";
+    }
+    cout << "\n";
+
+//programa para elementos duplicados
+
+
+int arreglo[] = {3, 5, 7, 3, 8, 5, 1};
+    int n = sizeof(arreglo) / sizeof(arreglo[0]);
+    bool duplicado;
+
+    cout << "Elementos duplicados encontrados:\n";
+
+    for (int i = 0; i < n; i++) {
+        duplicado = false;
+
+        
+        for (int k = 0; k < i; k++) {
+            if (arreglo[i] == arreglo[k]) {
+                duplicado = true;
+                break;
+            }
+        }
+
+        
+        if (!duplicado) {
+            for (int j = i + 1; j < n; j++) {
+                if (arreglo[i] == arreglo[j]) {
+                    cout << arreglo[i] << endl;
+                    break;
+                }
+            }
+        }
+    }
+
+
+}
