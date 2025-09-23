@@ -1,0 +1,153 @@
+#include <iostream>
+#include<iomanip>
+#include<algorithm>
+using namespace std;
+
+
+int main(){
+    
+    cout<<"variables y tipos de datos\n"; 
+   //1.1 
+    int numero=45;
+    int numero2=60;
+    
+    float Nflotante=35.5;
+    float Nflotante2=50.7;
+    
+    char genero = 'M';
+    char grupo = 'O';
+    
+    cout<<"el primer numero es: "<<numero<<" .Y el segundo numero es: "<<numero2<<"\n";
+    cout<<"el primer numero flotante es: "<<Nflotante<<" .Y el segundo numero flotante es: "<<Nflotante2<<"\n";
+    cout<<"el genero es: "<<genero<<" .Y el grupo es: "<<grupo<<"\n\n";
+    
+   //1.2 
+    //el tipo de datos int es para numeros enteros cuyo uso es recomemdable para edades 
+    //el tipo de datos float es par numeros que tengan decimales lo que vuelve este tipo de dato recomemdable en caso de tener que hacer operaciones
+    //el tipo de dato char es para guardar un solo caracter es recomendable para ahorrar recursos de la consola
+    
+    
+    cout<<"operadores \n\n";
+    
+    //2.1
+    float Pnumero;
+    float Snumero;
+    
+    cout<<"ingrese el primer numero entero:\n";
+    cin >> Pnumero;
+    cout<<"ingrese el segundo numero entero:\n";
+    cin>> Snumero;
+    
+    cout<<"la suma del primer y segundo numero es:"<<Pnumero+Snumero<<"\n";
+    cout<<"la resta del primer y segundo numero es:"<<Pnumero-Snumero<<"\n";
+    cout<<"la multplicaion de los dos numeros es:"<<Pnumero*Snumero<<"\n";
+    cout<<"la division de los dos numeros es:"<<Pnumero/Snumero<<"\n\n";
+    
+    //2.2
+    
+    // el operador de comparacio == se utiliza para verificar que una variable es igual a otra
+    // un ejemplo seria para buscar en un array cierto dato especifico
+    
+    //el operador de comparacion != se utiliza para verificar que las variables son diferentes
+    // un ejemplo seria  para una calculadora que no puede dividir entre cero.
+    //entonces con esto != cada vez que el usuario ingrse cero le salga error
+    
+    
+    //2.3
+    
+    // el operador lógico && (AND) se puede usar para que 2 o mas varibles cumplan las condiciones para que se realice una funcion
+    // el operador logico || (OR) se puede usar para que que se realice la funcion cuando una o mas varibles cumplen la condicion
+    // el operador ! (NOT) se utiliza para cambiar el valor de una variable booleana
+    
+    //ejemplo
+    
+    string Palabra;
+    
+    cout<<"ingrese una palabra: \n";
+    cin>>Palabra;
+    
+    int contador=0;
+    
+    for (char letra : Palabra){
+        letra=tolower(letra);
+        if(letra=='a' || letra =='e' || letra=='i'|| letra=='o' || letra=='u'){
+        contador++;
+        }
+    }
+    cout<<"la palabra "<<Palabra<<" tiene "<<contador<<" vocales\n";*/
+    
+    cout<<"condicionales";
+    
+    
+    //3.1
+    
+    int Edad;
+    
+    cout<<"ingrese la edad del usuario: \n";
+    cin>>Edad;
+    
+    if (Edad >= 18 ){
+        cout<<"es mayor de edad \n";
+    }else{
+        cout<<"es menor de edad \n";
+    }
+    cout<<"\n";*/
+    
+    //3.2
+    
+    
+    /*el if-else en c++ el if funciona como un "si?", como una condidicion, 
+    si la condicion se cumple se ejecuta el codigo dentro de esa condicion,
+    de lo contrario pasa al else que funciona como un "si no" que ejecuta 
+    el condigo dentro del else*/
+    
+    
+    cout<<"bucles";
+    
+    //4.1
+    
+    cout<<"numeros del 1 al 10 \n";
+    for (int i = 1; i <= 10; i++) 
+        cout << i << " \n";
+
+    
+    //4.2 
+    
+    cout<<"numeros del 1 al 10 con ciclo while\n";
+    
+    int num=1;
+    while(num<=10){
+        cout<<num<<"\n";
+        num+=1;}
+        
+    //4.3
+    
+    cout<<"numeros del 1 al 20 con ciclo do-while\n";
+    
+    int nume=1;
+    do{
+        cout<<nume<<"\n";
+        nume+=1;
+    }while(nume<=10);
+
+
+    cout<<"arrays";
+    
+    //5.1
+    
+    int numeros[5];
+    
+    for(int=0;i<=4;i++){
+        cout<<"ingresa el numero en la posicion: "<<i<<"\n";
+        cin>>numeros[i];
+        
+    }
+        
+    for(int=0;i<=4;1++){
+        cout<<numeros[i];
+        
+    }
+    
+    
+}
+
