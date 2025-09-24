@@ -137,16 +137,41 @@ int main(){
     
     int numeros[5];
     
-    for(int=0;i<=4;i++){
+    for(int i=0;i<=4;i++){
         cout<<"ingresa el numero en la posicion: "<<i<<"\n";
         cin>>numeros[i];
         
     }
         
-    for(int=0;i<=4;1++){
-        cout<<numeros[i];
+    for(int i=0;i<=4;i++){
+        cout<<numeros[i]<<",";
         
     }
+    //5.2
+
+    int matriz[2][3] = {
+        {1, 2, 3},  
+        {4, 5, 6}   
+    };
+    //5.3
+
+
+     int matriz1[3][3]={
+        {1,2,3},
+        {4,5,6},
+        {7,8,9}};
+
+    int suma = 0;
+
+    
+    for (int i = 0; i < 3; i++) {         
+        for (int j = 0; j < 3; j++) {     
+            suma += matriz1[i][j];
+        }
+    }
+
+
+    cout<<"La suma es los elementos  es: "<< suma <<"\n";
     
     
 }
