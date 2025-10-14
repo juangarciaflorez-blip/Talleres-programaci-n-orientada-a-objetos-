@@ -1,0 +1,129 @@
+/* 1) ¿Cuál declara y define una variable entera con valor 10?
+respuesta: B) int x = 10;
+
+2) ¿Qué imprime? std::cout << 7/2 << " " << 7/2.0;
+respuesta: C) 3.5 3.5
+
+3) Con bool a=true, b=false; ¿Qué imprime? std::cout << (a&&b) << " " << (a||b) << " " << (!b);
+respuesta: B) 0 1 1
+
+4) Dado int x=3; if (x=0) { ... } else { ... } ¿qué ocurre?
+respuesta: D) Comportamiento indefinido.
+
+5) do-while respecto a while:
+respuesta: B) Ejecuta al menos una vez.
+
+6) ¿Cuál lee dos enteros separados por espacio?
+respuesta: B) cin >> a, b;
+
+7) ¿Qué imprime?
+respuesta:  A) 11
+
+8) ¿Cuál firma pasa un entero por referencia?
+respuesta: D) int& f(int n);
+
+9) ¿Qué hace continue en un for?
+respuesta: B) Salta a la siguiente iteración
+
+10) ¿Cuál condición es verdadera?
+respuesta: A) (3 == 3) && !(2 > 5)
+
+Sección B
+
+1)
+int a=5, b=2;
+std::cout << a + b*3 << std::endl;
+respuesta: 11
+
+
+2)
+int n=0;
+while (n<3) {
+ std::cout << n << " ";
+ n++;
+}
+respuesta: 0 1 2
+
+int x=10;
+if (x%2==0) std::cout << "par";
+else std::cout << "impar";
+respuesta: par
+
+4)
+int i=3;
+do {
+ std::cout << i--;
+} while (i>0);
+respuesta: 321
+
+5)
+int a=1;
+int b = (a++ > 1) ? 100 : 200;
+std::cout << a << " " << b;
+respuesta: 2 200
+
+
+
+
+*/
+
+#include <iostream>
+using namespace std;
+
+//C1
+
+int max3(int a, int b, int c){
+    if (a > b && a>c){
+        cout<<"el numero mayor es: "<<a<<"\n";
+    }else if(b>a && b>c){
+        cout<<"el numero mayor es: "<<b<<"\n";
+    }else{
+        cout<<"el numero mayor es: "<<c<<"\n";
+    }
+}
+
+//C2
+int sumaRango(int a, int b){
+    while( a <= b){
+        int suma=a+b;
+        return suma;
+    }
+}
+
+//C3
+
+
+
+
+//C4
+
+int tablaMultiplicar(int n){
+    for(int i=1; i<11; i++){
+        cout<<n<<"x"<<i<<"="<<n*i<<"\n";
+    }
+}
+
+int main(){
+    
+    int num1;
+    int num2;
+    int num3;
+    
+    cout<<"ingrese el primer numero: \n";
+    cin>>num1;
+    
+    cout<<"ingrese el segundo numero: \n";
+    cin>>num2;
+    
+    cout<<"ingrese el tercer numero: \n";
+    cin>>num3;
+    
+    
+    cout <<max3(num1, num2, num3)<<"\n";
+
+    int num4;
+    cout<<"ingrese el numero del cual desea ver la tabla: \n";
+    cin>>num4;
+    
+    cout<<tablaMultiplicar(num4)<<"\n";
+}
